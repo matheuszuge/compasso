@@ -9,6 +9,7 @@ My development boilerplate: AI rules, skills, tool notes and editor settings, sa
 3. Add this line to `~/.claude/CLAUDE.md`, with the path of your clone: `@C:/path/to/compasso/global_rules/CLAUDE.md`
 4. Copy the folders in `global_skills/` to `~/.claude/skills/`.
 5. Copy `vscode/settings.json` into the VS Code user settings.
+6. Turn off Claude Code attribution by adding `"attribution": { "commit": "", "pr": "" }` to `~/.claude/settings.json`.
 
 ## New project
 

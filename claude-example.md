@@ -30,7 +30,8 @@
 ## Commits
 
 - The message is always a single line, in English, summarizing what was done in the feature.
-- No body and no trailers (including `Co-Authored-By`).
+- The message holds only that description: no body, trailers, `Co-Authored-By` or any other attribution.
+- Pull request descriptions carry no attribution either (no "Generated with Claude Code").
 
 ## Rules for the AI
 
