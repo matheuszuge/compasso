@@ -4,7 +4,7 @@
 
 # Compasso
 
-A personal development boilerplate: AI rules, skills, tool notes and editor settings, kept in one place to set up any new machine or project.
+A development boilerplate for AI-assisted work: rules, skills, tool notes and editor settings to set up any new machine or project, plus a system blueprint that lets managers and executives ask an AI to build a complete, secure business system ("create a CRM") the standard way.
 
 </div>
 
@@ -16,19 +16,21 @@ A personal development boilerplate: AI rules, skills, tool notes and editor sett
 - [Repository structure](#repository-structure)
 - [Setting up a new machine](#setting-up-a-new-machine)
 - [Starting a new project](#starting-a-new-project)
+- [Creating a new system (for managers)](#creating-a-new-system-for-managers)
 - [Global skills](#global-skills)
 - [Tools](#tools)
 - [Conventions](#conventions)
 
 ## Overview
 
-Compasso is not an application. It is the single source for everything needed to start working on a new machine or project with AI-assisted development:
+Compasso is not an application. It is the single source for everything needed to start working on a new machine or project with AI-assisted development, for developers and for non-technical owners alike:
 
 - **Rules** that Claude Code follows in every project.
 - **Skills** that extend Claude Code with repeatable workflows.
 - **Tool notes** with install and removal steps checked against official sources.
 - **Editor settings** for VS Code.
 - **Docs** with knowledge about AI-assisted development (prompts, hooks, MCPs, workflows).
+- **System blueprint** for managers, executives and other non-technical owners: a documentation-only standard covering discovery, architecture, stack (Next.js, TypeScript, Tailwind, shadcn/ui, Supabase, Vercel), UI, database, login and permissions, integrations, security and LGPD, testing, GitHub, CI/CD, operations and phased delivery. Copied into a new project, it lets the owner say "create a CRM" while the AI asks only business questions and builds the rest to the standard.
 
 ## Repository structure
 
@@ -42,6 +44,7 @@ Compasso is not an application. It is the single source for everything needed to
 | `vscode/settings.json` | VS Code user settings |
 | `docs/tools.md` | Tools that must always be installed |
 | `docs/workflow-folder.md` | Standard for a project's local `../workflow/` folder (memory, plans, context, references) |
+| `system-blueprint/` | Documentation-only blueprint for building any new system; copied into a new project so a non-technical owner can ask an AI to build it |
 
 ## Setting up a new machine
 
@@ -67,6 +70,14 @@ Compasso is not an application. It is the single source for everything needed to
 2. Copy any skills the project needs from `skills/` to `<project>/.claude/skills/`.
 
 Context, memory, plans and references stay outside the repository, in a `../workflow/` folder next to it. The global rules make Claude create and use it; the standard is described in [`docs/workflow-folder.md`](docs/workflow-folder.md).
+
+## Creating a new system (for managers)
+
+[`system-blueprint/`](system-blueprint/README.md) lets someone without a technical background ask an AI to build a new system ("create a CRM") the standard way. Copy the folder into an empty project folder, open Claude Code there and say:
+
+> Read system-blueprint/START-HERE.md, then create a CRM for our sales team.
+
+The AI asks business questions, writes a one-page product brief for approval, then builds in phases on the default stack (Next.js, TypeScript, Tailwind, shadcn/ui, Supabase, Vercel, GitHub Actions). Send [`system-blueprint/README.md`](system-blueprint/README.md) to management as the plain-language guide.
 
 ## Global skills
 

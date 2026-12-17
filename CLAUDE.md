@@ -32,6 +32,7 @@ A personal development boilerplate: everything needed to set up a new machine or
 | `vscode/settings.json` | VS Code user settings |
 | `docs/tools.md` | Tools that must always be installed |
 | `docs/workflow-folder.md` | Standard for a project's local `../workflow/` folder (memory, plans, context, references), copied to `<workflow>/README.md` |
+| `system-blueprint/` | Documentation-only blueprint for building any new system (architecture, stack, UI, data, security, CI/CD, operations); copied into a new project so a non-technical owner can ask an AI to build it |
 
 ## Adding a skill
 
