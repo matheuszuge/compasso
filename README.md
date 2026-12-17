@@ -1,18 +1,95 @@
+<div align="center">
+
+<img src="assets/compasso.svg" width="120" alt="Compasso logo">
+
 # Compasso
 
-My development boilerplate: AI rules, skills, tool notes and editor settings, saved in one place to reuse on any new machine or project.
+A personal development boilerplate: AI rules, skills, tool notes and editor settings, kept in one place to set up any new machine or project.
 
-## New machine
+</div>
 
-1. Clone this repo.
-2. Install the tools listed in `docs/tools.md`.
-3. Add this line to `~/.claude/CLAUDE.md`, with the path of your clone: `@C:/path/to/compasso/global_rules/CLAUDE.md`
+---
+
+## Contents
+
+- [Overview](#overview)
+- [Repository structure](#repository-structure)
+- [Setting up a new machine](#setting-up-a-new-machine)
+- [Starting a new project](#starting-a-new-project)
+- [Global skills](#global-skills)
+- [Tools](#tools)
+- [Conventions](#conventions)
+
+## Overview
+
+Compasso is not an application. It is the single source for everything needed to start working on a new machine or project with AI-assisted development:
+
+- **Rules** that Claude Code follows in every project.
+- **Skills** that extend Claude Code with repeatable workflows.
+- **Tool notes** with install and removal steps checked against official sources.
+- **Editor settings** for VS Code.
+- **Docs** with knowledge about AI-assisted development (prompts, hooks, MCPs, workflows).
+
+## Repository structure
+
+| Path | Content |
+|---|---|
+| `assets/` | Images used by the docs, such as the logo |
+| `claude-example.md` | Base `CLAUDE.md` for every project |
+| `global_rules/CLAUDE.md` | Rules for every project, imported by `~/.claude/CLAUDE.md` |
+| `global_skills/` | Skills for every project, copied to `~/.claude/skills/` |
+| `skills/` | Skills for specific kinds of project, copied by hand to `<project>/.claude/skills/` |
+| `vscode/settings.json` | VS Code user settings |
+| `docs/tools.md` | Tools that must always be installed |
+| `docs/workflow-folder.md` | Standard for a project's local `../workflow/` folder (memory, plans, context, references) |
+
+## Setting up a new machine
+
+1. Clone this repository.
+2. Install the tools listed in [`docs/tools.md`](docs/tools.md).
+3. Import the global rules by adding this line to `~/.claude/CLAUDE.md`, with the path of your clone:
+
+   ```
+   @C:/path/to/compasso/global_rules/CLAUDE.md
+   ```
+
 4. Copy the folders in `global_skills/` to `~/.claude/skills/`.
 5. Copy `vscode/settings.json` into the VS Code user settings.
-6. Turn off Claude Code attribution by adding `"attribution": { "commit": "", "pr": "" }` to `~/.claude/settings.json`.
+6. Turn off Claude Code attribution in `~/.claude/settings.json`:
 
-## New project
+   ```json
+   "attribution": { "commit": "", "pr": "" }
+   ```
 
-Copy `claude-example.md` to the project root as `CLAUDE.md` and fill it in.
+## Starting a new project
 
-Context, memory, plans and references stay outside the repo, in `../workflow/` next to it. The global rules make Claude create and use it; the standard is `docs/workflow-folder.md`.
+1. Copy `claude-example.md` to the project root as `CLAUDE.md` and fill it in.
+2. Copy any skills the project needs from `skills/` to `<project>/.claude/skills/`.
+
+Context, memory, plans and references stay outside the repository, in a `../workflow/` folder next to it. The global rules make Claude create and use it; the standard is described in [`docs/workflow-folder.md`](docs/workflow-folder.md).
+
+## Global skills
+
+| Skill | Purpose | Trigger |
+|---|---|---|
+| `bug-hunter` | Hunts for hidden bugs and duplicated functions across the project or a given path | Manual |
+| `debug-root-cause` | Finds the root cause of a bug before any code changes | Automatic, when something fails or misbehaves |
+| `review-feature` | Reviews a finished feature for bugs, security, duplication, excess code and missing tests | Manual |
+| `write-tests` | Writes tests that verify real behavior | Automatic, when tests are requested or new behavior needs coverage |
+
+## Tools
+
+Full install, usage and removal steps are in [`docs/tools.md`](docs/tools.md).
+
+| Tool | Purpose |
+|---|---|
+| Ponytail | Makes the agent write only the code the task needs |
+| Graphify | Turns code and documents into a queryable knowledge graph |
+| Base tools | Git, VS Code, Node.js LTS, uv, Claude Code and the JetBrains Mono font |
+
+## Conventions
+
+- **Language:** everything in English, including file names, content and commit messages.
+- **Commits:** a single line summarizing the change, with no body, trailers or attribution.
+- **Secrets:** never committed (`.credentials.json`, `.env`, tokens, keys, `history.jsonl`, `~/.claude/projects/`).
+- **Contents:** Markdown files and skill folders, plus `vscode/settings.json` and `assets/`. New knowledge about AI-assisted development goes in `docs/`.

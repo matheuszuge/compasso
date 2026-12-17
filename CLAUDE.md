@@ -11,7 +11,7 @@ A personal development boilerplate: everything needed to set up a new machine or
 1. **Everything in English**: file names, folder names, content, code, comments and commit messages. This applies even when the request is written in another language.
 2. Never commit secrets: `.credentials.json`, `.env`, tokens, keys, `history.jsonl` or anything from `~/.claude/projects/`.
 3. Before overwriting anything outside this repo, show the diff and ask for confirmation.
-4. Keep the repo to Markdown files and skill folders (plus `vscode/settings.json`); do not add scripts unless asked.
+4. Keep the repo to Markdown files and skill folders (plus `vscode/settings.json` and `assets/`); do not add scripts unless asked.
 5. New knowledge about AI-assisted development (prompts, hooks, MCPs, workflows) goes in `docs/`; update the structure table if you create a folder.
 
 ## Commits
@@ -24,6 +24,7 @@ A personal development boilerplate: everything needed to set up a new machine or
 
 | Path | Content |
 |---|---|
+| `assets/` | Images used by the docs, such as the logo |
 | `claude-example.md` | Base `CLAUDE.md` for every project |
 | `global_rules/CLAUDE.md` | Rules for every project, imported by `~/.claude/CLAUDE.md` |
 | `global_skills/` | Skills for every project, copied to `~/.claude/skills/` |
