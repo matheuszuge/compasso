@@ -30,6 +30,7 @@ A personal development boilerplate: everything needed to set up a new machine or
 | `skills/` | Skills for specific kinds of project, copied by hand to `<project>/.claude/skills/` |
 | `vscode/settings.json` | VS Code user settings |
 | `docs/tools.md` | Tools that must always be installed |
+| `docs/workflow-folder.md` | Standard for a project's local `../workflow/` folder (memory, plans, context, references), copied to `<workflow>/README.md` |
 
 ## Adding a skill
 

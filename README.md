@@ -14,3 +14,5 @@ My development boilerplate: AI rules, skills, tool notes and editor settings, sa
 ## New project
 
 Copy `claude-example.md` to the project root as `CLAUDE.md` and fill it in.
+
+Context, memory, plans and references stay outside the repo, in `../workflow/` next to it. The global rules make Claude create and use it; the standard is `docs/workflow-folder.md`.
