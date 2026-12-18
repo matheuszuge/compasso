@@ -44,6 +44,8 @@ Compasso is not an application. It is the single source for everything needed to
 | `vscode/settings.json` | VS Code user settings |
 | `docs/tools.md` | Tools that must always be installed |
 | `docs/workflow-folder.md` | Standard for a project's local `../workflow/` folder (memory, plans, context, references) |
+| `docs/claude-code-settings.md` | Baseline Claude Code settings, permission rules and hooks |
+| `docs/claude-code-practices.md` | Where each kind of instruction goes, how to write for current models, subagents, MCP servers and untrusted content |
 | `system-blueprint/` | Documentation-only blueprint for building any new system; copied into a new project so a non-technical owner can ask an AI to build it |
 
 ## Setting up a new machine
@@ -58,11 +60,9 @@ Compasso is not an application. It is the single source for everything needed to
 
 4. Copy the folders in `global_skills/` to `~/.claude/skills/`.
 5. Copy `vscode/settings.json` into the VS Code user settings.
-6. Turn off Claude Code attribution in `~/.claude/settings.json`:
+6. Create `~/.claude/settings.json` from the baseline in [`docs/claude-code-settings.md`](docs/claude-code-settings.md): attribution off, `git push` asks first, `.env` files and `secrets/` denied.
 
-   ```json
-   "attribution": { "commit": "", "pr": "" }
-   ```
+If you set `CLAUDE_CONFIG_DIR`, Claude Code no longer loads `~/.claude/CLAUDE.md` or `~/.claude/rules/`; put the import line and rules in that folder instead.
 
 ## Starting a new project
 
@@ -83,7 +83,7 @@ The AI asks business questions, writes a one-page product brief for approval, th
 
 | Skill | Purpose | Trigger |
 |---|---|---|
-| `bug-hunter` | Hunts for hidden bugs and duplicated functions across the project or a given path | Manual |
+| `bug-hunter` | Hunts for hidden bugs, duplicated functions and dead code across the project or a given path | Manual |
 | `debug-root-cause` | Finds the root cause of a bug before any code changes | Automatic, when something fails or misbehaves |
 | `review-feature` | Reviews a finished feature for bugs, security, duplication, excess code and missing tests | Manual |
 | `write-tests` | Writes tests that verify real behavior | Automatic, when tests are requested or new behavior needs coverage |

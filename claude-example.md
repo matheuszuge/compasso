@@ -1,14 +1,10 @@
-<!-- Template: copy to the project root as CLAUDE.md, fill in the <...> and delete what does not apply. -->
+<!-- Template: copy to the project root as CLAUDE.md, fill in the <...> and delete what does not apply.
+     Keep it under 200 lines and write only what Claude cannot work out from the code.
+     Block-level HTML comments like this one are stripped before Claude reads the file. -->
 
 # <Project name>
 
 <One or two sentences: what the project does and for whom.>
-
-## Stack
-
-- Language: <e.g. TypeScript 5>
-- Framework: <e.g. Next.js>
-- Database: <e.g. PostgreSQL>
 
 ## Commands
 
@@ -16,16 +12,19 @@
 |---|---|
 | Install dependencies | `<command>` |
 | Run locally | `<command>` |
-| Test | `<command>` |
+| Run all tests | `<command>` |
+| Run one test file | `<command> <path>` |
+| Typecheck | `<command>` |
 | Lint / format | `<command>` |
-
-## Structure
-
-- `<folder>/`: <responsibility>
 
 ## Conventions
 
-- <Patterns that cannot be inferred from reading the code.>
+- <Decisions that are not visible in the code, e.g. "Use the error helpers in src/lib/errors.ts; never throw raw strings".>
+
+## Gotchas
+
+- <Places where the code misleads, e.g. "src/legacy/ is still live, but do not copy its patterns".>
+- <Anything you had to correct twice.>
 
 ## Commits
 
@@ -36,11 +35,12 @@
 ## Rules for the AI
 
 - Write everything in English: file names, folder names, content, code, comments and commit messages.
-- Follow the existing code's patterns before proposing new ones.
 - Do not add dependencies without asking.
-- Run the tests before saying you are done; if they fail, show the output.
 - Never commit secrets or `.env` files.
 - Ask for confirmation before deleting data, pushing or publishing.
+
+<!-- Rules that can never bend (never read .env, a check that must pass before finishing) belong in
+     .claude/settings.json as permission deny rules or hooks, not here. See docs/claude-code-settings.md in the compasso repo. -->
 
 ## Tools
 

@@ -1,6 +1,6 @@
 ---
 name: review-feature
-description: Review a finished feature for bugs, security, duplication, excess code and missing tests. Run manually after completing a feature.
+description: Reviews a finished feature for bugs, security, duplication, excess code and missing tests. Run manually after completing a feature.
 argument-hint: "[what the feature should do, or a base branch]"
 context: fork
 disable-model-invocation: true

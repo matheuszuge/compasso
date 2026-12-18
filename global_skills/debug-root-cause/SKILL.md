@@ -1,6 +1,6 @@
 ---
 name: debug-root-cause
-description: Find the root cause of a bug before changing code. Use when something fails, throws, returns a wrong result, is flaky, or "used to work".
+description: Finds the root cause of a bug before any code changes. Use when something fails, throws, returns a wrong result, is flaky, or "used to work".
 ---
 
 Do not change code to fix the bug until you can explain why it happens.

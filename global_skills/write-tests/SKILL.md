@@ -1,6 +1,6 @@
 ---
 name: write-tests
-description: Write tests that verify real behavior. Use when asked to add or improve tests, or when new behavior or a bug fix needs coverage.
+description: Writes tests that verify real behavior. Use when asked to add or improve tests, or when new behavior or a bug fix needs coverage.
 ---
 
 1. Read the code under test and the project's existing tests. Follow their framework, layout and naming, and reuse their helpers and fixtures.

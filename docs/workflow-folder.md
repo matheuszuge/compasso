@@ -26,6 +26,7 @@ workflow/
 
 ## Rules
 
+- **Worktrees**: one workflow folder serves every worktree next to it (e.g. `crm/crm-transfast/` and `crm/crm-transfast-google-workspace/` share `crm/workflow/`). A worktree is named by its checkout folder. Every memory file, plan and `INDEX.md` row says which worktree its work lives in, so sessions in different worktrees never mix them up.
 - **Names**: kebab-case. `<feature>` is the same slug in `memory/`, `plans/` and `INDEX.md` (e.g. `whatsapp`).
 - **Plans**: every plan is saved in `plans/<feature>/YYYY-MM-DD-<slug>.md`, dated the day it was created. Never overwrite an old plan; a new version is a new dated file. PR drafts go in the same folder with the `-pr` suffix.
 - **Memory**: one file per feature, holding only what the repo and the plans do not: status, the owner's decisions, pending items, environment gotchas. Update it at the end of each session.
@@ -35,10 +36,20 @@ workflow/
 
 Everything is linked with relative Markdown links, so any file leads to the others:
 
-1. `INDEX.md` has one row per feature: status, memory file, plans folder, related references and context.
+1. `INDEX.md` has one row per feature: status, worktree, memory file, plans folder, related references and context.
 2. Each `memory/<feature>.md` ends with a `## Links` section listing its plans (newest first), references and context.
-3. Each plan starts with a line pointing back to its memory: `Memory: [<feature>](../../memory/<feature>.md)`.
+3. Each plan starts with a line pointing back to its memory and naming its worktree: `Memory: [<feature>](../../memory/<feature>.md) · Worktree: <worktree>`.
 4. When a file is created, moved or renamed, update `INDEX.md` and the links that point to it in the same step.
+
+## INDEX.md template
+
+```markdown
+# Index
+
+| Feature | Status | Worktree | Memory | Plans | References / context |
+|---|---|---|---|---|---|
+| <feature> | <status> (YYYY-MM-DD) | `<worktree>` | [<feature>](memory/<feature>.md) | [plans/<feature>/](plans/<feature>/) | — |
+```
 
 ## Memory file template
 
@@ -46,7 +57,7 @@ Everything is linked with relative Markdown links, so any file leads to the othe
 # <Feature>
 
 Status (YYYY-MM-DD): <one line: where it stands>
-Branch: `<branch>` · PR: <link or "not opened">
+Worktree: `<worktree>` · Branch: `<branch>` · PR: <link or "not opened">
 
 ## Decisions
 - YYYY-MM-DD: <decision and why>
@@ -58,6 +69,18 @@ Branch: `<branch>` · PR: <link or "not opened">
 - Plans: [YYYY-MM-DD-<slug>](../plans/<feature>/YYYY-MM-DD-<slug>.md)
 - References: [<name>](../references/ui/<file>)
 - Context: [<topic>](../context/<topic>.md)
+```
+
+## Access from Claude Code
+
+The folder sits outside the repo, so Claude Code may ask before reading or writing it. To add it as a working directory, run `/add-dir ../workflow` in a session, or add it to the project's `.claude/settings.local.json` (personal and kept out of git, so it binds no other contributor):
+
+```json
+{
+  "permissions": {
+    "additionalDirectories": ["../workflow/"]
+  }
+}
 ```
 
 ## Where the rule lives

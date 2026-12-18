@@ -32,11 +32,13 @@ A personal development boilerplate: everything needed to set up a new machine or
 | `vscode/settings.json` | VS Code user settings |
 | `docs/tools.md` | Tools that must always be installed |
 | `docs/workflow-folder.md` | Standard for a project's local `../workflow/` folder (memory, plans, context, references), copied to `<workflow>/README.md` |
+| `docs/claude-code-settings.md` | Baseline Claude Code settings, permission rules and hooks |
+| `docs/claude-code-practices.md` | Where each kind of instruction goes, how to write for current models, subagents, MCP servers and untrusted content |
 | `system-blueprint/` | Documentation-only blueprint for building any new system (architecture, stack, UI, data, security, CI/CD, operations); copied into a new project so a non-technical owner can ask an AI to build it |
 
 ## Adding a skill
 
-1. Create `<folder>/<skill-name>/SKILL.md`, with `<skill-name>` in kebab-case.
+1. Create `<folder>/<skill-name>/SKILL.md`, with `<skill-name>` in kebab-case (lowercase letters, numbers and hyphens, at most 64 characters, without the words `claude` or `anthropic`).
 2. Start the file with the frontmatter:
 
    ```markdown
@@ -46,5 +48,6 @@ A personal development boilerplate: everything needed to set up a new machine or
    ---
    ```
 
-3. The `description` decides when the skill triggers: describe the situation, not just the topic.
-4. Scripts and references live inside the skill's own folder.
+3. The `description` decides when the skill triggers. Write it in the third person ("Finds...", not "Find..." or "I can..."), put the key use case first, and describe the situation, not just the topic. Keep it under 1,024 characters.
+4. Optional fields used in this repo: `disable-model-invocation: true` for skills that only run when called by name, `context: fork` to run in a separate context, and `argument-hint` for arguments, read in the body as `$ARGUMENTS`.
+5. Keep `SKILL.md` under 500 lines. Put longer material in files inside the skill's own folder and link each one directly from `SKILL.md` (one level deep). Scripts live there too.

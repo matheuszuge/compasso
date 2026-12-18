@@ -12,20 +12,16 @@ Every project has a `workflow/` folder next to its repo, outside git: `../workfl
 
 - Never mention the workflow folder in the project's files (`CLAUDE.md`, docs, code) and never commit anything from it.
 - If it does not exist, create it with `README.md` (a copy of `docs/workflow-folder.md` from the `compasso` repo, the one holding this rules file) and an empty `INDEX.md`, but only when the repo sits inside its own project folder (e.g. `crm/crm-transfast/` → `crm/workflow/`). When the repo has no project folder of its own (it sits straight in a shared folder, e.g. `git/compasso/`), ask before creating anything.
+- Worktrees next to the repo share one workflow folder, so every memory file, plan and `INDEX.md` row names its worktree: the folder name of the repo checkout (from `git rev-parse --show-toplevel`, e.g. `crm-transfast-google-workspace`). Work only on the features of the current worktree unless asked.
 - At the start of a task, read `../workflow/INDEX.md` and the memory of the feature in hand; follow `../workflow/README.md`.
-- Save every plan to `../workflow/plans/<feature>/YYYY-MM-DD-<slug>.md`, starting with `Memory: [<feature>](../../memory/<feature>.md)`.
-- At the end of a task, update `../workflow/memory/<feature>.md` (status, decisions, pending, `## Links`) and `../workflow/INDEX.md`.
+- Save every plan to `../workflow/plans/<feature>/YYYY-MM-DD-<slug>.md`, starting with `Memory: [<feature>](../../memory/<feature>.md) · Worktree: <worktree>`.
+- At the end of a task, update `../workflow/memory/<feature>.md` (status, worktree, branch, decisions, pending, `## Links`) and `../workflow/INDEX.md`.
 
-## Chain-of-thought verification
+## Honesty
 
-For any task that needs more than one step of reasoning (code, debugging, math, design decisions, factual claims):
+- When something could not be checked (a test that did not run, a file that was not read, a source that was not found), say so in the answer.
+- Do not guess facts, file contents or command output.
 
-1. Reason through the problem before answering.
-2. Before finishing, verify the result against the task's success criteria. Prefer real evidence (run the tests, read the file, cite the source) over re-reading your own answer.
-3. State the key assumptions behind the answer and anything you could not verify, so faulty logic can be spotted.
-4. If you are not sure, say so instead of guessing.
-
-Skip this for trivial requests.
-
-<!-- Source: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations
-     and https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices -->
+<!-- Sources: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+     (self-check is not needed on Opus 5 and later) and https://code.claude.com/docs/en/best-practices ("What you can stop doing").
+     Block-level HTML comments are stripped before Claude reads this file. -->
