@@ -23,23 +23,53 @@ Put this in `~/.claude/settings.json` on every machine:
 ```json
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "language": "Brazilian Portuguese",
   "attribution": { "commit": "", "pr": "" },
+  "autoCompactWindow": 1000000,
   "permissions": {
-    "ask": ["Bash(git push *)"],
+    "defaultMode": "auto",
+    "ask": [
+      "Bash(git push)",
+      "Bash(git push *)",
+      "Bash(git reset --hard *)",
+      "Bash(git clean *)",
+      "Bash(npm publish *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh release create *)",
+      "PowerShell(git push)",
+      "PowerShell(git push *)",
+      "PowerShell(git reset --hard *)",
+      "PowerShell(git clean *)",
+      "PowerShell(npm publish *)",
+      "PowerShell(gh pr merge *)",
+      "PowerShell(gh release create *)"
+    ],
     "deny": [
-      "Read(./.env)",
-      "Read(./.env.local)",
-      "Read(./.env.*.local)",
-      "Read(./secrets/**)"
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(!.env.example)",
+      "Read(secrets/**)",
+      "Read(~/.ssh/**)",
+      "Read(~/.claude/.credentials.json)"
     ]
   }
 }
 ```
 
 - `$schema` gives autocomplete and validation in VS Code.
-- `attribution` with empty strings removes the commit trailer and the pull request line Claude Code adds. `includeCoAuthoredBy` is deprecated.
-- `ask` makes every `git push` wait for confirmation, even in modes that would otherwise approve it.
-- `deny` rules are checked first and hold in every permission mode. A `Read` deny also hides the file from search and blocks `Edit` and `Write` on it. `.env.example` stays readable.
+- `language` makes chat replies come in that language. Files stay in English because of the Language rule in `global_rules/CLAUDE.md`.
+- `attribution` with empty strings removes the commit trailer and the pull request line Claude Code adds. An empty object `{}` does not turn them off. `includeCoAuthoredBy` is deprecated.
+- `autoCompactWindow` at the top level replaces per-model entries in `modelSettings`; Claude Code caps it at each model's context window. Keep a `modelSettings` entry only to set `effortLevel` or `maxEffortLevel`.
+- `defaultMode: "auto"` starts every session in auto mode (see [Permission modes](#permission-modes)).
+- `ask` makes pushes, publishes, merges, releases and destructive git commands wait for confirmation, even in modes that would otherwise approve them.
+- `Bash(...)` rules do not cover the PowerShell tool, so each `ask` rule has a `PowerShell(...)` twin. Do not add `Bash(...)` deny rules: on Windows with Git Bash they turn the PowerShell tool off.
+- `deny` rules are checked first and hold in every permission mode. A `Read` deny also hides the file from search and blocks `Edit` and `Write` on it.
+- Bare names such as `Read(.env)` match at any depth under the working directory; `Read(./.env)` matches only the top folder. The `!` rule keeps `.env.example` readable.
+
+## Permission modes
+
+- **Auto** is the default start mode since v2.1.283 and the recommended everyday mode.
+- **Bypass** (`claude --permission-mode bypassPermissions`) is for containers and VMs only. In bypass, deny rules still block and ask rules still prompt, but allow rules do nothing.
 
 ## Limits of permission rules
 
@@ -74,6 +104,8 @@ In `~/.claude/settings.json`:
   }
 }
 ```
+
+The dialog can open behind the terminal. For a built-in alternative without a hook, set `"preferredNotifChannel": "terminal_bell"`.
 
 On macOS, use `osascript -e 'display notification \"Claude Code needs your attention\" with title \"Claude Code\"'` as the command.
 

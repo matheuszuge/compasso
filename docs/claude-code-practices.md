@@ -12,6 +12,7 @@ Current guidance from Anthropic's docs, kept short. Re-check the sources when mo
 |---|---|---|
 | Commands, conventions and gotchas Claude cannot work out from the code | `CLAUDE.md` | Loaded in every session, so every line costs attention on every task |
 | Rules for one part of the codebase | `.claude/rules/*.md` with a `paths:` glob in the frontmatter | Loaded only when Claude touches matching files |
+| The language Claude replies in | The `language` setting in `~/.claude/settings.json`, not `CLAUDE.md` | A setting applies to every session without costing context |
 | Personal rules for every project | `~/.claude/CLAUDE.md` (this repo imports `global_rules/CLAUDE.md` there) or `~/.claude/rules/` | User scope, loads in every project |
 | A repeatable procedure | A skill | Only the name and description load until the skill runs |
 | A rule that can never bend | A permission `deny` rule or a hook (`docs/claude-code-settings.md`) | Enforced by Claude Code, not by the model |

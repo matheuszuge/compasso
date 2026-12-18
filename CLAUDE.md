@@ -14,20 +14,15 @@ A personal development boilerplate: everything needed to set up a new machine or
 4. Keep the repo to Markdown files and skill folders (plus `vscode/settings.json` and `assets/`); do not add scripts unless asked.
 5. New knowledge about AI-assisted development (prompts, hooks, MCPs, workflows) goes in `docs/`; update the structure table if you create a folder.
 
-## Commits
-
-- The message is always a single line, in English, summarizing what was done in the feature.
-- The message holds only that description: no body, trailers, `Co-Authored-By` or any other attribution.
-- Pull request descriptions carry no attribution either (no "Generated with Claude Code").
-
 ## Structure
 
 | Path | Content |
 |---|---|
 | `assets/` | Images used by the docs, such as the logo |
 | `claude-example.md` | Base `CLAUDE.md` for every project |
+| `global-config-review.md` | Review of the global Claude setup against best practices, with pending changes |
 | `global_rules/CLAUDE.md` | Rules for every project, imported by `~/.claude/CLAUDE.md` |
-| `global_skills/` | Skills for every project, copied to `~/.claude/skills/` |
+| `global_skills/` | Skills for every project, linked into `~/.claude/skills/` |
 | `skills/` | Skills for specific kinds of project, copied by hand to `<project>/.claude/skills/` |
 | `vscode/settings.json` | VS Code user settings |
 | `docs/tools.md` | Tools that must always be installed |

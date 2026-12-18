@@ -26,11 +26,7 @@
 - <Places where the code misleads, e.g. "src/legacy/ is still live, but do not copy its patterns".>
 - <Anything you had to correct twice.>
 
-## Commits
-
-- The message is always a single line, in English, summarizing what was done in the feature.
-- The message holds only that description: no body, trailers, `Co-Authored-By` or any other attribution.
-- Pull request descriptions carry no attribution either (no "Generated with Claude Code").
+<!-- Commit format comes from the global rules in compasso. Add a Commits section here only if other people work in this repo. -->
 
 ## Rules for the AI
 

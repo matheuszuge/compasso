@@ -38,9 +38,14 @@ Compasso is not an application. It is the single source for everything needed to
    @C:/path/to/compasso/global_rules/CLAUDE.md
    ```
 
-4. Copy the folders in `global_skills/` to `~/.claude/skills/`.
+4. Link each folder in `global_skills/` into `~/.claude/skills/` with a directory junction (a symlink on macOS and Linux), so edits in the repo apply at once. Copy the folders instead only if the links do not load. In PowerShell:
+
+   ```powershell
+   New-Item -ItemType Junction -Path "$HOME\.claude\skills\<skill>" -Target "C:\path\to\compasso\global_skills\<skill>"
+   ```
+
 5. Copy `vscode/settings.json` into the VS Code user settings.
-6. Create `~/.claude/settings.json` from the baseline in [`docs/claude-code-settings.md`](docs/claude-code-settings.md): attribution off, `git push` asks first, `.env` files and `secrets/` denied.
+6. Create `~/.claude/settings.json` from the baseline in [`docs/claude-code-settings.md`](docs/claude-code-settings.md): chat replies in your language, attribution off, sessions start in auto mode, pushes, publishes and destructive git commands ask first, and secrets (`.env` files, `secrets/`, SSH keys, Claude credentials) are denied.
 
 > [!NOTE]
 > If you set `CLAUDE_CONFIG_DIR`, Claude Code no longer loads `~/.claude/CLAUDE.md` or `~/.claude/rules/`; put the import line and rules in that folder instead.
@@ -85,8 +90,9 @@ Full install, usage and removal steps are in [`docs/tools.md`](docs/tools.md).
 |---|---|
 | `assets/` | Images used by the docs, such as the logo |
 | `claude-example.md` | Base `CLAUDE.md` for every project |
+| `global-config-review.md` | Review of the global Claude setup against best practices, with pending changes |
 | `global_rules/CLAUDE.md` | Rules for every project, imported by `~/.claude/CLAUDE.md` |
-| `global_skills/` | Skills for every project, copied to `~/.claude/skills/` |
+| `global_skills/` | Skills for every project, linked into `~/.claude/skills/` |
 | `skills/` | Skills for specific kinds of project, copied by hand to `<project>/.claude/skills/` |
 | `vscode/settings.json` | VS Code user settings |
 | `docs/tools.md` | Tools that must always be installed |

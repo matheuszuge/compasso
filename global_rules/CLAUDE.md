@@ -2,9 +2,17 @@
 
 ## Commits
 
-- The message is always a single line, in English, summarizing what was done in the feature.
-- The message holds only that description: no body, trailers, `Co-Authored-By` or any other attribution.
-- Pull request descriptions carry no attribution either (no "Generated with Claude Code").
+- A commit message is one line in English that summarizes the change, with no body and no trailers.
+
+<!-- Attribution lines are turned off by "attribution" in ~/.claude/settings.json, so no rule is needed for them. -->
+
+## Language
+
+- Files, code, comments, commit messages and pull request text are in English, even when we talk in another language in the chat.
+
+## Dependencies
+
+- Ask before adding a new dependency, and say which one and why; each one has to be kept up to date and trusted.
 
 ## Workflow folder
 
