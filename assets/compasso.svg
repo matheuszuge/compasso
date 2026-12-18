@@ -1,27 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title">
   <title id="title">Compasso</title>
   <style>
-    .ink { stroke: #24292f; fill: none; }
-    .ink-fill { fill: #24292f; }
-    .accent { stroke: #0969da; fill: none; }
-    @media (prefers-color-scheme: dark) {
-      .ink { stroke: #e6edf3; }
-      .ink-fill { fill: #e6edf3; }
-      .accent { stroke: #4493f8; }
-    }
+    /* One fixed black tile: an SVG loaded as an image follows the OS theme, not GitHub's, so a themed tile can vanish. */
+    .tile { fill: #09090b; }
+    .ink { stroke: #fafafa; fill: none; stroke-linecap: round; stroke-linejoin: round; }
   </style>
-  <!-- circle being drawn -->
-  <path class="accent" d="M 22 116 Q 64 132 106 116" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
-  <!-- handle -->
-  <rect class="ink-fill" x="61" y="6" width="6" height="18" rx="3"/>
-  <!-- legs -->
-  <line class="ink" x1="64" y1="30" x2="39" y2="98" stroke-width="6" stroke-linecap="round"/>
-  <line class="ink" x1="64" y1="30" x2="87" y2="93" stroke-width="6" stroke-linecap="round"/>
+  <rect class="tile" x="1" y="1" width="126" height="126" rx="28" stroke="#3f3f46" stroke-width="2"/>
+  <!-- arc being drawn, above the tips -->
+  <path class="ink" d="M 28 34 Q 64 6 100 34" stroke-width="3.5" stroke-dasharray="1 7"/>
+  <!-- legs, opening upward from the hinge -->
+  <path class="ink" d="M 42 46 L 64 90 L 86 46" stroke-width="5"/>
   <!-- needle -->
-  <line class="ink" x1="39" y1="98" x2="34" y2="114" stroke-width="2" stroke-linecap="round"/>
-  <!-- pencil -->
-  <line class="accent" x1="87" y1="93" x2="91.5" y2="105" stroke-width="7"/>
-  <line class="ink" x1="91.5" y1="105" x2="94" y2="114" stroke-width="3" stroke-linecap="round"/>
-  <!-- hinge -->
-  <circle class="ink" cx="64" cy="30" r="7" stroke-width="4"/>
+  <path class="ink" d="M 42 46 L 38.5 37" stroke-width="2"/>
+  <!-- pencil and its lead -->
+  <path class="ink" d="M 86 46 L 90 37" stroke-width="7" stroke-linecap="butt"/>
+  <path class="ink" d="M 90 37 L 92 32" stroke-width="2.5"/>
+  <!-- hinge and handle -->
+  <circle class="tile" cx="64" cy="90" r="7"/>
+  <circle class="ink" cx="64" cy="90" r="7" stroke-width="3.5"/>
+  <path class="ink" d="M 64 97 L 64 108" stroke-width="5"/>
 </svg>
