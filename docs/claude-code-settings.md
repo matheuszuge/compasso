@@ -64,6 +64,7 @@ Put this in `~/.claude/settings.json` on every machine:
 - `ask` makes pushes, publishes, merges, releases and destructive git commands wait for confirmation, even in modes that would otherwise approve them.
 - `Bash(...)` rules do not cover the PowerShell tool, so each `ask` rule has a `PowerShell(...)` twin. Do not add `Bash(...)` deny rules: on Windows with Git Bash they turn the PowerShell tool off.
 - `deny` rules are checked first and hold in every permission mode. A `Read` deny also hides the file from search and blocks `Edit` and `Write` on it.
+- Since v2.1.352, deny and ask rules can target one parameter of an MCP tool, such as `mcp__github__create_pull_request(repo:acme*)`.
 - Bare names such as `Read(.env)` match at any depth under the working directory; `Read(./.env)` matches only the top folder. The `!` rule keeps `.env.example` readable.
 
 ## Permission modes
@@ -71,12 +72,36 @@ Put this in `~/.claude/settings.json` on every machine:
 - **Auto** is the default start mode since v2.1.283 and the recommended everyday mode.
 - **Bypass** (`claude --permission-mode bypassPermissions`) is for containers and VMs only. In bypass, deny rules still block and ask rules still prompt, but allow rules do nothing.
 
+## Auto mode configuration
+
+In auto mode, a classifier reviews each tool call after the permission rules have run. Tell it what you trust in an `autoMode` block in `~/.claude/settings.json`. The classifier reads `autoMode` only from user settings, managed settings and `--settings`, never from `.claude/settings.json` or `.claude/settings.local.json`, so a cloned repo cannot add its own allow rules.
+
+```json
+{
+  "autoMode": {
+    "environment": [
+      "$defaults",
+      "Source control: github.com/<your-user> and all repos under it"
+    ]
+  }
+}
+```
+
+- Entries are prose that the classifier reads as natural-language rules, not tool patterns.
+- Keep `"$defaults"` in every list you set (`environment`, `allow`, `soft_deny`, `hard_deny`); without it, the built-in rules of that list are dropped.
+- `hard_deny` blocks an action even when you ask for it. `soft_deny` blocks it unless you ask for that exact action or an `allow` entry covers it.
+- `/auto-mode-setup` drafts `environment` entries from the project and recent sessions. `claude auto-mode config` prints the rules in effect, and `claude auto-mode critique` reviews the ones you wrote.
+- `"classifyAllShell": true` inside `autoMode` sends every shell command to the classifier, even one that a narrow `Bash(...)` allow rule would approve.
+- The classifier reads the `CLAUDE.md` files loaded at launch, but not path-scoped rules or subfolder `CLAUDE.md` files that load later. Put a boundary in a permission rule rather than in instructions.
+- Since v2.1.353, Claude is told your `permissions.deny` and `autoMode` block rules, so it runs into them less often.
+
 ## Limits of permission rules
 
 Rules match tool calls, not intent:
 
 - A `Read` deny also covers simple shell reads such as `cat .env`, but not a script that opens the file or a command that reads files without naming them, such as `grep -r pattern .`.
 - A `Bash` rule matches the command as written: `Bash(curl *)` does not stop `sh -c 'curl ...'`.
+- An `ask` rule such as `Bash(git push *)` does not match `git -C <dir> push` or `git -c <key>=<value> push`. For a checkpoint that reads the full command text, use a `PreToolUse` hook.
 - For OS-level limits, turn on the sandbox with `/sandbox` (macOS, Linux and WSL2; not native Windows). It also enforces `Read` deny rules and `WebFetch(domain:...)` rules on shell commands.
 
 ## Hooks

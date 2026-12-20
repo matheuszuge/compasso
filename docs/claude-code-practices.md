@@ -42,7 +42,20 @@ Current guidance from Anthropic's docs, kept short. Re-check the sources when mo
 - Use them for work that can run in parallel, for noisy output (logs, long test runs), and for an independent review by a reviewer that has not seen your reasoning.
 - Handing the same task to a subagent does not make the answer better, and each one costs extra tokens.
 - The built-in agents cover most needs: `Explore` (read-only search), `Plan`, and `general-purpose`. Built-in `/code-review` and `/security-review` review the current changes.
-- Write a custom agent (`~/.claude/agents/<name>.md`, with `name`, `description` and a restricted `tools` list) only for a role you repeat often. Subagents start without the conversation, so put the rules they need in the agent file or the request.
+- Write a custom agent only for a role you repeat often. Put it in `~/.claude/agents/<name>.md` (every project) or `.claude/agents/<name>.md` (one project). Subagents start without the conversation, so put the rules they need in the agent file or the request.
+- Only `name` and `description` are required. Keep the description short and about when to delegate; the body loads only when the agent runs.
+- Fields worth knowing:
+
+| Field | Use |
+|---|---|
+| `tools` / `disallowedTools` | Allowlist or denylist of tools. `Bash` in `tools` still lets the agent change files through shell commands. |
+| `model` | `sonnet`, `opus`, `haiku`, `fable`, a full model ID or `inherit` |
+| `effort` | `low` to `max` for this agent |
+| `maxTurns` | Stops the agent after that many turns |
+| `memory` | `user`, `project` (recommended) or `local`: a memory folder that persists between runs |
+| `isolation: worktree` | Runs the agent in a temporary git worktree |
+| `background: true` | Always runs it in the background |
+| `skills` | Skills preloaded at startup |
 
 ## MCP servers
 
