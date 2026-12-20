@@ -43,6 +43,6 @@ A personal development boilerplate: everything needed to set up a new machine or
    ---
    ```
 
-3. The `description` decides when the skill triggers. Write it in the third person ("Finds...", not "Find..." or "I can..."), put the key use case first, and describe the situation, not just the topic. Keep it under 1,024 characters.
-4. Optional fields used in this repo: `disable-model-invocation: true` for skills that only run when called by name, `context: fork` to run in a separate context, and `argument-hint` for arguments, read in the body as `$ARGUMENTS`.
+3. The `description` decides when the skill triggers. Write it in the third person ("Finds...", not "Find..." or "I can..."): first what it does, then the situations or requests that should trigger it ("Use when..."). Put the key use case first: the listing cuts `description` plus `when_to_use` at 1,536 characters combined. Keep `description` itself under 1,024 characters.
+4. Optional fields used in this repo: `disable-model-invocation: true` for skills that only run when called by name, `context: fork` to run in a separate context, and `argument-hint` for arguments, read in the body as `$ARGUMENTS` (or `$ARGUMENTS[0]`, shorthand `$0`, for one argument). Others available: `when_to_use` (trigger phrases), `paths` (globs that activate the skill), `allowed-tools` and `disallowed-tools`. `${CLAUDE_SKILL_DIR}` points to the skill's own folder.
 5. Keep `SKILL.md` under 500 lines. Put longer material in files inside the skill's own folder and link each one directly from `SKILL.md` (one level deep). Scripts live there too.

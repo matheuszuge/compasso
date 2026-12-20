@@ -30,8 +30,8 @@
 
 ## Rules for the AI
 
-- Write everything in English: file names, folder names, content, code, comments and commit messages.
-- Do not add dependencies without asking.
+<!-- Language and dependency rules come from the global rules in compasso. Add them here only if other people work in this repo. -->
+
 - Never commit secrets or `.env` files.
 - Ask for confirmation before deleting data, pushing or publishing.
 
