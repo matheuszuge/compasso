@@ -25,7 +25,6 @@ Put this in `~/.claude/settings.json` on every machine:
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "language": "Brazilian Portuguese",
   "attribution": { "commit": "", "pr": "" },
-  "autoCompactWindow": 1000000,
   "permissions": {
     "defaultMode": "auto",
     "ask": [
@@ -59,7 +58,8 @@ Put this in `~/.claude/settings.json` on every machine:
 - `$schema` gives autocomplete and validation in VS Code.
 - `language` makes chat replies come in that language. Files stay in English because of the Language rule in `global_rules/CLAUDE.md`.
 - `attribution` with empty strings removes the commit trailer and the pull request line Claude Code adds. An empty object `{}` does not turn them off. `includeCoAuthoredBy` is deprecated.
-- `autoCompactWindow` at the top level replaces per-model entries in `modelSettings`; Claude Code caps it at each model's context window. Keep a `modelSettings` entry only to set `effortLevel` or `maxEffortLevel`.
+- The baseline leaves `autoCompactWindow` out, so sessions use `auto`, the recommended value. On current models with a 1M context window, `auto` compacts near 400K tokens, which keeps long sessions cheaper. Run `/autocompact` to see the window in use and `/autocompact 1M` to use the full window on the current model.
+- A window or effort level saved for one model lives in `modelSettings` and wins over a top-level `autoCompactWindow` in the same file. It may not carry over to a new model version, so check `/effort` and `/autocompact` after an upgrade. Delete `modelSettings` entries for models you no longer use.
 - `defaultMode: "auto"` starts every session in auto mode (see [Permission modes](#permission-modes)).
 - `ask` makes pushes, publishes, merges, releases and destructive git commands wait for confirmation, even in modes that would otherwise approve them.
 - `Bash(...)` rules do not cover the PowerShell tool, so each `ask` rule has a `PowerShell(...)` twin. Do not add `Bash(...)` deny rules: on Windows with Git Bash they turn the PowerShell tool off.
@@ -103,6 +103,15 @@ Rules match tool calls, not intent:
 - A `Bash` rule matches the command as written: `Bash(curl *)` does not stop `sh -c 'curl ...'`.
 - An `ask` rule such as `Bash(git push *)` does not match `git -C <dir> push` or `git -c <key>=<value> push`. For a checkpoint that reads the full command text, use a `PreToolUse` hook.
 - For OS-level limits, turn on the sandbox with `/sandbox` (macOS, Linux and WSL2; not native Windows). It also enforces `Read` deny rules and `WebFetch(domain:...)` rules on shell commands.
+
+## Plugins with mods
+
+A mod is a plugin with JavaScript or TypeScript code that runs inside Claude Code, with your permissions and outside the sandbox. It can read and write files, start programs, make network requests, and see or change prompts and tool calls. Mods are on by default since v2.1.287 in the terminal.
+
+- A mod's own file and program calls can skip permission rules and `PreToolUse` hooks, even with a `Read(.env)` deny rule.
+- A mod can also approve calls from Claude that your `deny` or `ask` rules would stop, unless the built-in guard is loaded. The guard loads with a Team or Enterprise `/login` or on a machine with managed settings. To check, search for `cc-plugin-sec-default` in the Built-in tab of `/plugin`.
+- Before installing a plugin, clone it and run `claude plugin validate <folder>`. The `hooks:` and `calls:` lines list what a mod handles and does. Look for `tool.check` (can approve tool calls), `$.process.run`, `$.http.fetch`, `$.fs.write` and `$.env.get`.
+- `/plugin` shows how many installed mods are active and their names. Disable a mod's plugin there, or start with `claude --safe-mode` to turn off every installed mod and other customizations for one session.
 
 ## Hooks
 

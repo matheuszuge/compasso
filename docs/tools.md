@@ -16,6 +16,7 @@ Makes the agent write only the code the task needs, without cutting validation, 
   ```
 
 - **Usage:** `/ponytail lite|full|ultra|off`, `/ponytail-review`, `/ponytail-audit`, `/ponytail-debt`
+- **Includes a mod:** since 5.3 the plugin runs code inside Claude Code to show a band above the prompt with cost, tokens and test status (see "Plugins with mods" in `docs/claude-code-settings.md`). Checked in 5.4.0: it does not handle `tool.check`, so it does not approve tool calls. It records each session's usage in `~/.config/ponytail/band/` unless you turn off the plugin's "Task board" option, and it sends data out only if you set a webhook URL. `/ponytail band off` hides the band. Check it again after a major update.
 - **Removal:** through the `/plugin` menu
 
 ## Graphify

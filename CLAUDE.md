@@ -28,7 +28,7 @@ A personal development boilerplate: everything needed to set up a new machine or
 | `docs/tools.md` | Tools that must always be installed |
 | `docs/workflow-folder.md` | Standard for a project's local `../workflow/` folder (memory, plans, context, references), copied to `<workflow>/README.md` |
 | `docs/claude-code-settings.md` | Baseline Claude Code settings, permission rules and hooks |
-| `docs/claude-code-practices.md` | Where each kind of instruction goes, how to write for current models, subagents, MCP servers and untrusted content |
+| `docs/claude-code-practices.md` | Where each kind of instruction goes, how to write for current models, subagents, MCP servers, sessions and parallel work, unattended runs and untrusted content |
 | `system-blueprint/` | Documentation-only blueprint for building any new system (architecture, stack, UI, data, security, CI/CD, operations); copied into a new project so a non-technical owner can ask an AI to build it |
 
 ## Adding a skill

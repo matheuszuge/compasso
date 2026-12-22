@@ -26,7 +26,7 @@ workflow/
 
 ## Rules
 
-- **Worktrees**: one workflow folder serves every worktree next to it (e.g. `crm/crm-transfast/` and `crm/crm-transfast-google-workspace/` share `crm/workflow/`). A worktree is named by its checkout folder. Every memory file, plan and `INDEX.md` row says which worktree its work lives in, so sessions in different worktrees never mix them up.
+- **Worktrees**: one workflow folder serves every worktree next to it (e.g. `crm/crm-transfast/` and `crm/crm-transfast-google-workspace/` share `crm/workflow/`). A worktree is named by its checkout folder. Every memory file, plan and `INDEX.md` row says which worktree its work lives in, so sessions in different worktrees never mix them up. Worktrees that `claude --worktree` creates in `.claude/worktrees/<name>/` use the same folder. Find it from the main checkout, the parent folder of what `git rev-parse --path-format=absolute --git-common-dir` prints, not from the worktree.
 - **Names**: kebab-case. `<feature>` is the same slug in `memory/`, `plans/` and `INDEX.md` (e.g. `whatsapp`).
 - **Plans**: every plan is saved in `plans/<feature>/YYYY-MM-DD-<slug>.md`, dated the day it was created. Never overwrite an old plan; a new version is a new dated file. PR drafts go in the same folder with the `-pr` suffix.
 - **Memory**: one file per feature, holding only what the repo and the plans do not: status, the owner's decisions, pending items, environment gotchas. Update it at the end of each session.
@@ -82,6 +82,8 @@ The folder sits outside the repo, so Claude Code may ask before reading or writi
   }
 }
 ```
+
+If you use `claude --worktree`, write the absolute path of the workflow folder instead of `../workflow/`, so it does not depend on where the session starts. On Windows, a worktree session does not read the main checkout's `.claude/settings.local.json`, so pass the folder at launch: `claude --worktree <name> --add-dir <absolute path to workflow>`.
 
 ## Where the rule lives
 

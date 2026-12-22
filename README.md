@@ -98,7 +98,7 @@ Full install, usage and removal steps are in [`docs/tools.md`](docs/tools.md).
 | `docs/tools.md` | Tools that must always be installed |
 | `docs/workflow-folder.md` | Standard for a project's local `../workflow/` folder (memory, plans, context, references) |
 | `docs/claude-code-settings.md` | Baseline Claude Code settings, permission rules and hooks |
-| `docs/claude-code-practices.md` | Where each kind of instruction goes, how to write for current models, subagents, MCP servers and untrusted content |
+| `docs/claude-code-practices.md` | Where each kind of instruction goes, how to write for current models, subagents, MCP servers, sessions and parallel work, unattended runs and untrusted content |
 | `system-blueprint/` | Documentation-only blueprint for building any new system; copied into a new project so a non-technical owner can ask an AI to build it |
 
 ## Conventions
